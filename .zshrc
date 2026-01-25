@@ -12,6 +12,12 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 
+# Use the up and down keys to navigate the history
+bindkey "\e[A" history-beginning-search-backward
+bindkey "\e[B" history-beginning-search-forward
+bindkey "\e[1;5D" backward-word
+bindkey "\e[1;5C" forward-word
+
 alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
 alias ll='ls -alF --icons=auto'
