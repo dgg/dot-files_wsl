@@ -18,15 +18,21 @@ bindkey "\e[B" history-beginning-search-forward
 bindkey "\e[1;5D" backward-word
 bindkey "\e[1;5C" forward-word
 
+export PATH=$PATH:/home/dgon/.local/bin
+
 alias dotfiles='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
+alias ls='eza'
 alias ll='ls -alF --icons=auto'
 
 alias ..='cd ..'
 
+alias bat="batcat"
 export BAT_THEME=Nord
 # colorize man pages with bat
-export MANPAGER="sh -c 'awk '\''{ gsub(/\x1B\[[0-9;]*m/, \"\", \$0); gsub(/.\x08/, \"\", \$0); print }'\'' | bat -p -lman'"
+export MANPAGER="sh -c 'awk '\''{ gsub(/\x1B\[[0-9;]*m/, \"\", \$0); gsub(/.\x08/, \"\", \$0); print }'\'' | batcat -p -lman'"
+
+export TERM=xterm-256color
 
 # dotnet
 # zsh parameter completion for the dotnet CLI
@@ -48,4 +54,14 @@ _dotnet_zsh_complete()
 
 compdef _dotnet_zsh_complete dotnet
 
+# bun completions
+[ -s "/home/dgon/.bun/_bun" ] && source "/home/dgon/.bun/_bun"
 
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+eval "$(oh-my-posh init zsh --config ~/.dgg.omp.json)"
+
+source ${ZDOTDIR:-~}/.antidote/antidote.zsh
+antidote load
